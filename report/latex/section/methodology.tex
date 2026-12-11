@@ -1,0 +1,49 @@
+\section{Method}
+\subsection{Data Collection and the pivot}
+The planned protocol as outlined in the project proposal included 15-25 outdoor exercise sessions of different types over 4-6 weeks and a variety of times, ranging from cool mornings to hot afternoons.  Heart rate data would be collected by a Polar H10 chest strap (1hz), and a Nix sweat biosensor would be used to capture sweat rate and electrolyte levels.  The subject (the author) manually logged the activity description, clothing worn, and symptoms experienced (to indicate severity of strain, whether heat-induced or otherwise).
+
+Due to the Nix sensor being backordered, only four full-sensor sessions were recorded, each of a different exercise type, and each in relatively cool conditions.  Due to the lack of consistency between those four sessions and the very limited sample size, we chose to pivot to previously collected running data, to ensure exercise consistency, hot weather representation, and training dataset size.  The new dataset included 40 runs measured on a COROS smartwatch that captured heart rate (optical sensor, wrist), pace, GPS, and barometric elevation.  FIT files were exported from the COROS web application and were decoded with Garmin's FIT SDK.
+
+This pivot increased our sample size ten-fold and added real summer heat conditions to the sample set, but because these sessions were recorded prior to the project's inception, manually reported clothing and symptom levels were not logged.  Furthermore, wrist-based heart rate is generally less accurate than a chest strap.
+
+The final dataset included 44 sessions (41 runs) and 1,541 minutes of weather-paired data.
+\subsection{Weather}
+To minimize project costs, weather data was pulled from NOAA ASOS stations via the Iowa Environmental Mesonet archive~\cite{iem}, rather than from field-based sensors.  Sessions recorded at the subject's home used the Eufaula, AL (KEUF), station.  Others included Thomasville, GA (KTVI), and Chattanooga (KCHA).  Hourly observations were interpolated to a 1-minute resolution over each sessions.
+\subsection{Cleaning and Alignment}
+All data streams were aligned to a 1-minute grid per session.  Since each sensor in the multi-sensor sessions was started individually, sessions were trimmed down to the true workout window to align start and end times across data points.  The heart rate measurements between the watch and the chest strap were compared during the two sessions in which both were used, and a period was identified during one session where the chest strap dropped 60-70 bpm at a steady run pace.  Presumably, the sensor was too dry, which impacts measurement accuracy.  The watch data was patched into the chest strap data to repair this gap.
+
+Other data validation checks included dropping heart rate readings outside of 30-230 bpm and marking minutes with less than 33\% heart rate sample coverage as ``missing.''  The LightGBM model handles missing values natively; nothing was imputed as a result of this.
+\subsection{Labels}
+Continuous data in the environmental and physiological sets was converted to labeled data according to the following rules:
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+  \item Environmental tier (based on heat index~\cite{rothfusz1990}): $<$ 80$^\circ$F $\rightarrow$ 0, 80--104$^\circ$F $\rightarrow$ 1, $>$ 104$^\circ$F $\rightarrow$ 2
+  \item Physiological tier (\% of HRmax on a 3-min rolling average): $<$ 75\% $\rightarrow$ 0, 75--90\% $\rightarrow$ 1, $>$ 90\% $\rightarrow$ 2
+\end{itemize}
+The overall risk present under each combination of environmental and physiological conditions was classified into one of four risk tiers, using the sum of the environmental and physiological tier scores:  Low (0-1), Moderate (2), High (3), Critical (4).
+
+The risk label is a heuristic: it does not directly represent core temperature or a clinical outcome.
+\subsection{Prediction target and baseline}
+The model target was prediction of the risk tier five minutes in the future, using only data available at the current minute.  The 5-minute window was selected as a compromise between acute effort strain (which escalates in seconds to minutes) and heat accumulation (builds over tens of minutes).
+
+The baseline projection used a persistence model that simply predicted that the condition in five minutes will be the same as the condition now.  This simple model is perfectly accurate under steady-state conditions, but by construction, it can never warn of a change.
+\subsection{Features}
+Features were calculated for each minute of each session using only data available up to the current minute.  Features were organized into four groups so that the contribution of each group could be tested in the ablation study (Section 4.3):
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+  \item Heart rate and movement (9): mean, max, and min HR; \% of HRmax; 5-min rolling mean and standard deviation of HR; 5-min HR slope; speed; elapsed time
+  \item Environment (7): temperature, relative humidity, heat index, wind speed, elapsed time, cumulative heat exposure, heat acclimatization
+  \item Interaction terms (3): HR $\times$ heat index, HR slope $\times$ environmental tier, elapsed time $\times$ heat index
+  \item Temporal (5): HR at one, three, and five minutes prior; 10-min rolling mean and slope of HR
+\end{itemize}
+The 5-minute HR slope was included to capture cardiac drift, where heart rate rises over time at a constant pace as the body heats up.  Cumulative heat exposure was the running sum of heat index over the session (in $^\circ$F-minutes).  Elapsed time was included in both the heart rate and environment groups, so the combined HR + weather set had 15 base features rather than 16 (18 with interaction terms).
+
+The interaction terms were hand-built based on the hypothesis in the project proposal that a given heart rate is more dangerous in hot weather than in cool weather.  The HR $\times$ heat index term used the 5-minute rolling average HR rather than the single-minute value.
+
+The heat acclimatization feature counted the number of minutes the subject exercised at a heat index of 80$^\circ$F or higher in the 14 days prior to each session.  Since only runs were exported, this undercounts actual heat exposure (dirt biking and other outdoor activity were not included).  The highest value in the dataset was 64 minutes, well below the 300-minute cutoff used to flag a session as acclimatized.
+
+The risk label and its tier scores were not used as features, with the exception of the HR slope $\times$ environmental tier interaction term, which used the environmental tier indirectly.  Sweat, clothing, and activity type data were also excluded, since only 4 of the 44 sessions included them.
+\subsection{Model}
+A LightGBM gradient-boosted decision tree classifier~\cite{ke2017} was chosen since it works well with unscaled tabular data and missing values and because it performs well on small datasets. The model used 250 trees with a maximum depth of 4, a learning rate of 0.05, and balanced class weights to account for the small number of High minutes. Hyperparameters were fixed rather than tuned, so that every feature set in the ablation study was compared under the same conditions and to avoid overfitting a small dataset.
+\subsection{Evaluation}
+Test and train datasets were constructed by splitting sessions rather than minutes, since adjacent minutes within a session were nearly identical.  Splitting by minute would have let the model memorize a session from training minutes and score artificially well on the neighboring test minutes. The primary evaluation employed 5-fold cross-validation by session, shuffled and repeated five times, since a single fixed split placed about half of the High minutes in one fold. Leave-one-session-out cross-validation, in which the model was trained on 43 sessions and tested on the remaining one, was used as a secondary check.
+
+Results were reported with 95\% confidence intervals from a session-level bootstrap, where whole sessions were resampled with replacement.  Three metrics were used: macro F1 (which weighted each risk tier equally), High+Critical recall and precision (since a missed high-risk event was considered worse than a false alarm), and onset recall (the share of minutes that were not High at the current time but became High five minutes later that the model flagged in advance).

@@ -1,0 +1,9 @@
+pandas
+numpy
+requests
+openpyxl
+garmin-fit-sdk
+lightgbm
+scikit-learn
+shap
+matplotlib

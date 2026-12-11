@@ -1,0 +1,24 @@
+rank,feature,mean_abs_shap,group,share
+1,temp_f,0.67652,Environment,0.17498
+2,hr_x_hi,0.44234,Interaction (hand-built),0.11441
+3,heat_index_f,0.36756,Environment,0.09507
+4,rh,0.28592,Environment,0.07395
+5,hr_roll5_mean,0.25517,HR / speed / time,0.06600
+6,speed_kmh_mean,0.20404,HR / speed / time,0.05277
+7,hr_mean,0.16295,HR / speed / time,0.04215
+8,hr_max,0.15893,HR / speed / time,0.04111
+9,wind_kt,0.15710,Environment,0.04063
+10,hr_roll10_mean,0.15675,HR history (lags / 10-min),0.04054
+11,hr_mean_lag1,0.14700,HR history (lags / 10-min),0.03802
+12,hr_roll5_std,0.13289,HR / speed / time,0.03437
+13,hr_slope5,0.11620,HR / speed / time,0.03005
+14,hr_mean_lag5,0.10508,HR history (lags / 10-min),0.02718
+15,hr_roll10_slope,0.10250,HR history (lags / 10-min),0.02651
+16,hr_mean_lag3,0.08371,HR history (lags / 10-min),0.02165
+17,cum_heat_exposure,0.08151,Environment,0.02108
+18,hr_min,0.06156,HR / speed / time,0.01592
+19,elapsed_min,0.05032,HR / speed / time,0.01302
+20,elapsed_x_hi,0.03905,Interaction (hand-built),0.01010
+21,hr_pct_max,0.03542,HR / speed / time,0.00916
+22,hr_slope_x_env_tier,0.02535,Interaction (hand-built),0.00656
+23,heat_accl_min_14d,0.01843,Heat acclimatization,0.00477

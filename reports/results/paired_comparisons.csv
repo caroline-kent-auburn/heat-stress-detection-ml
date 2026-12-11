@@ -1,0 +1,37 @@
+eval,question,a,b,metric,a_minus_b,ci_lo,ci_hi,verdict
+cv_real_only,Does weather help? (heart rate + weather vs heart rate alone),Watch-only,HR-only,macro_f1,0.1677,0.1016,0.2286,a better than b
+cv_real_only,Does weather help? (heart rate + weather vs heart rate alone),Watch-only,HR-only,hc_recall,0.4000,0.1276,0.6000,a better than b
+cv_real_only,Does weather help? (heart rate + weather vs heart rate alone),Watch-only,HR-only,hc_onset_recall,0.2526,-0.0375,0.4933,a not distinguishable from b
+cv_real_only,Does heart rate help? (heart rate + weather vs weather alone),Watch-only,Environment-only,macro_f1,0.1186,0.0604,0.1827,a better than b
+cv_real_only,Does heart rate help? (heart rate + weather vs weather alone),Watch-only,Environment-only,hc_recall,0.0762,-0.0313,0.2198,a not distinguishable from b
+cv_real_only,Does heart rate help? (heart rate + weather vs weather alone),Watch-only,Environment-only,hc_onset_recall,0.0982,-0.0684,0.2480,a not distinguishable from b
+cv_real_only,Do the hand-built interaction terms help?,Watch-only,"Watch-only, no interactions",macro_f1,-0.0125,-0.0247,-0.0014,a worse than b
+cv_real_only,Do the hand-built interaction terms help?,Watch-only,"Watch-only, no interactions",hc_recall,-0.0111,-0.0437,0.0225,a not distinguishable from b
+cv_real_only,Do the hand-built interaction terms help?,Watch-only,"Watch-only, no interactions",hc_onset_recall,0.0035,-0.0539,0.0523,a not distinguishable from b
+cv_real_only,Does the acclimatization feature help?,Watch-only,"Watch-only, no acclimatization",macro_f1,-0.0031,-0.0082,0.0021,a not distinguishable from b
+cv_real_only,Does the acclimatization feature help?,Watch-only,"Watch-only, no acclimatization",hc_recall,-0.0048,-0.0191,0.0136,a not distinguishable from b
+cv_real_only,Does the acclimatization feature help?,Watch-only,"Watch-only, no acclimatization",hc_onset_recall,0.0140,0.0000,0.0324,a not distinguishable from b
+cv_real_only,Do HR-history (temporal) features help?,Watch-only + temporal,Watch-only,macro_f1,0.0193,0.0032,0.0380,a better than b
+cv_real_only,Do HR-history (temporal) features help?,Watch-only + temporal,Watch-only,hc_recall,0.0063,-0.0374,0.0560,a not distinguishable from b
+cv_real_only,Do HR-history (temporal) features help?,Watch-only + temporal,Watch-only,hc_onset_recall,-0.0351,-0.0863,0.0113,a not distinguishable from b
+cv_real_only,Best model vs persistence baseline,Watch-only + temporal,Baseline: persist current label,macro_f1,0.0327,-0.0030,0.0838,a not distinguishable from b
+cv_real_only,Best model vs persistence baseline,Watch-only + temporal,Baseline: persist current label,hc_recall,0.2381,0.1084,0.4341,a better than b
+cv_real_only,Best model vs persistence baseline,Watch-only + temporal,Baseline: persist current label,hc_onset_recall,0.5860,0.4231,0.7616,a better than b
+loso_real_only,Does weather help? (heart rate + weather vs heart rate alone),Watch-only,HR-only,macro_f1,0.1860,0.1180,0.2543,a better than b
+loso_real_only,Does weather help? (heart rate + weather vs heart rate alone),Watch-only,HR-only,hc_recall,0.4444,0.1734,0.6393,a better than b
+loso_real_only,Does weather help? (heart rate + weather vs heart rate alone),Watch-only,HR-only,hc_onset_recall,0.2632,0.0000,0.4921,a not distinguishable from b
+loso_real_only,Does heart rate help? (heart rate + weather vs weather alone),Watch-only,Environment-only,macro_f1,0.1096,0.0530,0.1753,a better than b
+loso_real_only,Does heart rate help? (heart rate + weather vs weather alone),Watch-only,Environment-only,hc_recall,0.0476,-0.0729,0.1896,a not distinguishable from b
+loso_real_only,Does heart rate help? (heart rate + weather vs weather alone),Watch-only,Environment-only,hc_onset_recall,0.0702,-0.1739,0.2699,a not distinguishable from b
+loso_real_only,Do the hand-built interaction terms help?,Watch-only,"Watch-only, no interactions",macro_f1,-0.0048,-0.0218,0.0218,a not distinguishable from b
+loso_real_only,Do the hand-built interaction terms help?,Watch-only,"Watch-only, no interactions",hc_recall,0.0238,-0.0345,0.1200,a not distinguishable from b
+loso_real_only,Do the hand-built interaction terms help?,Watch-only,"Watch-only, no interactions",hc_onset_recall,0.0000,-0.0769,0.0952,a not distinguishable from b
+loso_real_only,Does the acclimatization feature help?,Watch-only,"Watch-only, no acclimatization",macro_f1,0.0103,-0.0046,0.0264,a not distinguishable from b
+loso_real_only,Does the acclimatization feature help?,Watch-only,"Watch-only, no acclimatization",hc_recall,0.0159,0.0000,0.0443,a not distinguishable from b
+loso_real_only,Does the acclimatization feature help?,Watch-only,"Watch-only, no acclimatization",hc_onset_recall,0.0351,0.0000,0.0909,a not distinguishable from b
+loso_real_only,Do HR-history (temporal) features help?,Watch-only + temporal,Watch-only,macro_f1,0.0036,-0.0076,0.0161,a not distinguishable from b
+loso_real_only,Do HR-history (temporal) features help?,Watch-only + temporal,Watch-only,hc_recall,-0.0238,-0.0588,0.0130,a not distinguishable from b
+loso_real_only,Do HR-history (temporal) features help?,Watch-only + temporal,Watch-only,hc_onset_recall,-0.0351,-0.0806,0.0000,a not distinguishable from b
+loso_real_only,Best model vs persistence baseline,Watch-only + temporal,Baseline: persist current label,macro_f1,0.0466,0.0074,0.1006,a better than b
+loso_real_only,Best model vs persistence baseline,Watch-only + temporal,Baseline: persist current label,hc_recall,0.2619,0.1238,0.4577,a better than b
+loso_real_only,Best model vs persistence baseline,Watch-only + temporal,Baseline: persist current label,hc_onset_recall,0.6316,0.4643,0.8000,a better than b

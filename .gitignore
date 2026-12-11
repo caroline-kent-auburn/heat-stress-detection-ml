@@ -1,0 +1,20 @@
+# Allow-list: everything is ignored unless listed below.
+# Personal data (GPS tracks, health data, workout log, weather pulls with
+# run coordinates), backups, recordings and slides are deliberately excluded.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/scripts/
+!/reports/
+!/report/
+/report/*
+!/report/latex/
+
+/report/latex/section_before_cuts/
+/report/latex/*.log
+/report/latex/*.blg
+/report/latex/*.aux
+/reports/figures/real_vs_synthetic.png
+__pycache__/
+*.pyc

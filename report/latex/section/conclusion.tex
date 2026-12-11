@@ -1,0 +1,20 @@
+\section{Conclusion}
+This project demonstrated that a model combining wrist-based heart rate with weather data can provide an early warning on heat illness risk using only data available to a typical consumer. Trained and evaluated on real data only, the best model flagged 59\% of upcoming high-risk transitions five minutes in advance and raised high-risk recall from 0.55 to 0.79 compared to a persistence baseline, while tying it on macro F1. Combining heart rate with environmental data drove this improvement, although this is partly a consequence of how the labels were built. Hand-built interaction terms proved unnecessary, as the tree-based model learned these relationships on its own.
+
+The most important finding, however, concerned the labeling design rather than the model. The labels being based on a simple sum meant that effort-only strain was mathematically capped at Moderate risk on cool days, so the model could not predict the very real symptoms experienced during the 11/19 session.
+\subsection{Limitations}
+\begin{enumerate}[leftmargin=*,noitemsep,topsep=2pt]
+  \item Single subject: all data and results were specific to one individual and may not generalize to a larger population.
+  \item Heuristic labels: risk tiers were estimated by a proxy built from heart rate and heat index rather than being tied to a clinically verifiable metric like core body temperature.
+  \item Limited heat exposure: the maximum heat index recorded was 95$^\circ$F, no Critical minutes occurred, and High minutes appeared in only 11 sessions.
+  \item Unvalidated wrist heart rate: 40 of 44 sessions relied on optical wrist sensors, which disagreed with the chest strap by 20--27 bpm on the two dual-sensor sessions.
+  \item Missing attributes: sweat, clothing, and airflow were not evaluated, as they existed for only four sessions.
+  \item Weather resolution: weather was pulled retroactively from the nearest airport-based NOAA station (up to $\sim$21 miles away) and interpolated rather than being measured at the actual session venue; the indoor session used estimated room conditions.
+  \item No tuning or calibration: hyperparameters were fixed rather than tuned to prioritize assessment of feature engineering, and predicted probabilities are uncalibrated scores.
+\end{enumerate}
+\subsection{Future Work}
+The first priority is a revised label-assignment formula. Sustained maximal effort should be able to reach High risk on its own. A scoring mechanism that weights heart rate more than environmental index could solve this, along with slope analysis of the heart rate (its rate of change over time) rather than a fixed value.  Alternatively, an accumulation term (such as minutes spent above $\sim$90\% of HRmax, as a proxy for metabolic heat buildup) could be added, with environmental heat acting as an amplifier rather than an additive tier.
+
+The behavior-based back-off label could also be made cleaner by pressing the watch's lap button at each forced slowdown, rather than inferring slowdowns after-the-fact.
+
+Additional improvements could include properly validated heart rate sensors, more hot-weather sessions under a mix of humidity levels, and an acclimatization measure computed from all outdoor activity.  Long-term, the approach should be tested on more subjects and validated against core temperature. Finally, evaluation should move from per-minute metrics toward episode-level metrics: episodes caught, lead time, and false alerts per hour.  This approach would better reflect how a real-world alert system would be judged, since true heat-related episodes are infrequent but more severe than simple strain-related discomfort, which the High risk tier represented.
