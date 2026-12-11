@@ -27,7 +27,7 @@ The model target was prediction of the risk tier five minutes in the future, usi
 
 The baseline projection used a persistence model that simply predicted that the condition in five minutes will be the same as the condition now.  This simple model is perfectly accurate under steady-state conditions, but by construction, it can never warn of a change.
 \subsection{Features}
-Features were calculated for each minute of each session using only data available up to the current minute.  Features were organized into four groups so that the contribution of each group could be tested in the ablation study (Section 4.3):
+Features were calculated for each minute of each session using only data available up to the current minute.  Features were organized into four groups so that the contribution of each group could be tested in the ablation study (Section~4.3):
 \begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
   \item Heart rate and movement (9): mean, max, and min HR; \% of HRmax; 5-min rolling mean and standard deviation of HR; 5-min HR slope; speed; elapsed time
   \item Environment (7): temperature, relative humidity, heat index, wind speed, elapsed time, cumulative heat exposure, heat acclimatization
