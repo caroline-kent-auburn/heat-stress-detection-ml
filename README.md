@@ -3,7 +3,7 @@
 Code for my COMP 6630 (Machine Learning, Auburn University, Fall 2026) course project.
 The model predicts a heat-illness risk tier five minutes ahead from wearable heart rate
 combined with NOAA weather data, using a LightGBM gradient-boosted decision tree.
-The report is in [`report/latex/main.pdf`](report/latex/main.pdf).
+The report is in [`report/latex/Heat Stress Detection_Final Project Report_Caroline Kent.pdf`](report/latex/Heat%20Stress%20Detection_Final%20Project%20Report_Caroline%20Kent.pdf).
 
 ## Data availability
 
